@@ -1,0 +1,45 @@
+Generic N-D Convolution: Direct vs Matrix-Based Verification Report
+========================================================================
+
+Case: 1D signal
+  Input shape (C_in, *spatial)        : (3, 20)
+  Filter shape (C_out, C_in, *kernel) : (5, 3, 4)
+  stride = 2, padding = 1
+  Output shape                        : (5, 10)
+  im2col matrix shape (C_in*k, L)      : (12, 10)
+  filter matrix shape (C_out, C_in*k)  : (5, 12)
+  Direct == Matrix-based output?       : True
+  Max absolute difference              : 1.776e-15
+
+Case: 2D image
+  Input shape (C_in, *spatial)        : (3, 16, 16)
+  Filter shape (C_out, C_in, *kernel) : (8, 3, 3, 3)
+  stride = 1, padding = 1
+  Output shape                        : (8, 16, 16)
+  im2col matrix shape (C_in*k, L)      : (27, 256)
+  filter matrix shape (C_out, C_in*k)  : (8, 27)
+  Direct == Matrix-based output?       : True
+  Max absolute difference              : 7.105e-15
+
+Case: 3D volume
+  Input shape (C_in, *spatial)        : (2, 9, 9, 9)
+  Filter shape (C_out, C_in, *kernel) : (4, 2, 3, 3, 3)
+  stride = 2, padding = 1
+  Output shape                        : (4, 5, 5, 5)
+  im2col matrix shape (C_in*k, L)      : (54, 125)
+  filter matrix shape (C_out, C_in*k)  : (4, 54)
+  Direct == Matrix-based output?       : True
+  Max absolute difference              : 5.329e-15
+
+Case: 4D generic
+  Input shape (C_in, *spatial)        : (2, 6, 6, 6, 6)
+  Filter shape (C_out, C_in, *kernel) : (3, 2, 2, 2, 2, 2)
+  stride = 1, padding = 0
+  Output shape                        : (3, 5, 5, 5, 5)
+  im2col matrix shape (C_in*k, L)      : (32, 625)
+  filter matrix shape (C_out, C_in*k)  : (3, 32)
+  Direct == Matrix-based output?       : True
+  Max absolute difference              : 1.066e-14
+
+========================================================================
+OVERALL RESULT: ALL CASES MATCH
